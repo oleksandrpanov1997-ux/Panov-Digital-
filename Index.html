@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
+<meta name="description" content="PANOV DIGITAL — Digital Marketing, Web Development, Automation and AI Solutions.">
+<title>PANOV DIGITAL | Digital Solutions</title>
+
+<style>
+:root {
+  --bg: #09090f;
+  --panel: #12121c;
+  --purple: #9561ff;
+  --purple2: #bd9aff;
+  --white: #f7f5ff;
+  --muted: #aaa5ba;
+  --border: rgba(255,255,255,.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9,9,15,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--purple2); }
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: white; }
+
+.lang {
+  background: #171522;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 9px;
+  border-radius: 9px;
+}
+
+.menu-btn {
+  display: none;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 25px;
+}
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: -80px;
+  top: 70px;
+  background: var(--purple);
+  filter: blur(170px);
+  opacity: .20;
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 760px;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--purple2);
+  background: rgba(149,97,255,.12);
+  border: 1px solid rgba(149,97,255,.3);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin-bottom: 24px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#a77aff,#e0cfff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid var(--border);
+  background: #15131f;
+}
+
+section { padding: 90px 0; }
+
+.section-label {
+  color: var(--purple2);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(30px,5vw,45px);
+  margin-bottom: 15px;
+  line-height: 1.15;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 38px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.card {
+  padding: 28px;
+  background: linear-gradient(145deg,#171522,#101019);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: var(--purple);
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.card h3 { font-size: 20px; margin-bottom: 10px; }
+
+.card p { color: var(--muted); font-size: 14px; }
+
+.tag {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--purple2);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.portfolio { background: #0e0d16; }
+
+.project-number {
+  color: var(--purple2);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.project-note {
+  color: #b7a3df;
+  font-size: 11px;
+  margin-top: 17px;
+}
+
+.about-box {
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: radial-gradient(circle at top right,#251a3d,#12121c 60%);
+}
+
+.about-box p { color: var(--muted); }
+
+.contact {
+  text-align: center;
+  background: linear-gradient(180deg,#0e0d16,#151020);
+}
+
+.contact .section-desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+footer {
+  padding: 27px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+@media(max-width:700px) {
+  .nav { min-height: 68px; }
+  .menu-btn { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 22px 5%;
+    background: #11101a;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .hero { min-height: 540px; }
+  .hero-content { padding: 70px 0; }
+  h1 { letter-spacing: -1.5px; }
+  section { padding: 68px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 23px; }
+  .about-box { padding: 25px; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">PANOV<span> DIGITAL</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <select class="lang" id="language" aria-label="Select language">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+        <option value="de">DE</option>
+      </select>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow" data-i18n="eyebrow">DIGITAL SOLUTIONS STUDIO</div>
+    <h1>
+      <span data-i18n="hero1">We Build.</span><br>
+      <span class="gradient" data-i18n="hero2">We Grow.</span><br>
+      <span data-i18n="hero3">We Automate.</span>
+    </h1>
+    <p data-i18n="heroText">
+      We help businesses grow through digital marketing,
+      modern websites, intelligent automation and AI solutions.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#contact" data-i18n="heroButton">Start a project →</a>
+      <a class="btn secondary" href="#services" data-i18n="heroMore">Explore services</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-label" data-i18n="servicesLabel">WHAT WE DO</div>
+    <h2 class="section-title" data-i18n="servicesTitle">Digital services for business</h2>
+    <p class="section-desc" data-i18n="servicesText">
+      Practical digital solutions designed to help businesses
+      attract customers, work smarter and grow.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">📈</div>
+        <h3 data-i18n="s1title">Digital Marketing</h3>
+        <p data-i18n="s1text">Meta Ads, Google Ads, advertising strategy, creative campaigns and performance analysis.</p>
+        <span class="tag">MARKETING</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">💻</div>
+        <h3 data-i18n="s2title">Web Development</h3>
+        <p data-i18n="s2text">Landing pages, business websites, responsive web applications and digital products.</p>
+        <span class="tag">DEVELOPMENT</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🤖</div>
+        <h3 data-i18n="s3title">Automation</h3>
+        <p data-i18n="s3text">Telegram bots, business workflows, API integrations and automated customer communication.</p>
+        <span class="tag">AUTOMATION</span>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">✦</div>
+        <h3 data-i18n="s4title">AI Solutions</h3>
+        <p data-i18n="s4text">AI-powered assistants, content workflows and intelligent digital tools for businesses.</p>
+        <span class="tag">ARTIFICIAL INTELLIGENCE</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-label" data-i18n="portfolioLabel">SELECTED CONCEPTS</div>
+    <h2 class="section-title" data-i18n="portfolioTitle">Our portfolio</h2>
+    <p class="section-desc" data-i18n="portfolioText">
+      Demonstration concepts showing our approach to digital solutions.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="project-number">PROJECT 01 / WEB + MARKETING</div>
+        <h3>AUTO DIGITAL</h3>
+        <p data-i18n="p1">A concept website and customer acquisition strategy for an automotive service business.</p>
+        <div class="project-note" data-i18n="demo">DEMO PROJECT — NOT A CLIENT CASE</div>
+      </article>
+
+      <article class="card">
+        <div class="project-number">PROJECT 02 / CREATIVE + ADS</div>
+        <h3>BEAUTY GROWTH</h3>
+        <p data-i18n="p2">A beauty salon promotion concept with advertising creatives and a booking journey.</p>
+        <div class="project-note" data-i18n="demo">DEMO PROJECT — NOT A CLIENT CASE</div>
+      </article>
+
+      <article class="card">
+        <div class="project-number">PROJECT 03 / BOT + AUTOMATION</div>
+        <h3>SMART BUSINESS</h3>
+        <p data-i18n="p3">A Telegram bot concept for customer enquiries and automated communication.</p>
+        <div class="project-note" data-i18n="demo">DEMO PROJECT — NOT A CLIENT CASE</div>
+      </article>
+
+      <article class="card">
+        <div class="project-number">PROJECT 04 / AI + DIGITAL</div>
+        <h3>AI WORKFLOW</h3>
+        <p data-i18n="p4">An AI-assisted workflow concept for everyday business tasks.</p>
+        <div class="project-note" data-i18n="demo">DEMO PROJECT — NOT A CLIENT CASE</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label" data-i18n="aboutLabel">ABOUT PANOV DIGITAL</div>
+    <h2 class="section-title" data-i18n="aboutTitle">Technology with a purpose.</h2>
+    <div class="about-box">
+      <p data-i18n="aboutText">
+        PANOV DIGITAL is an independent digital solutions studio
+        focused on marketing, web development, automation and AI.
+        Our approach is simple: understand the business challenge,
+        build a practical solution and improve it step by step.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label" data-i18n="contactLabel">LET'S WORK TOGETHER</div>
+    <h2 class="section-title" data-i18n="contactTitle">Have a project in mind?</h2>
+    <p class="section-desc" data-i18n="contactText">
+      Tell us about your business and what you want to build.
+      Let's discuss your next digital project.
+    </p>
+
+    <div class="contact-links">
+      <!-- Replace YOUR_TELEGRAM with your Telegram username -->
+      <a class="btn primary" id="telegramLink"
+         href="https://t.me/YOUR_TELEGRAM"
+         target="_blank" rel="noopener">Telegram ↗</a>
+
+      <!-- Replace 491XXXXXXXXX with your WhatsApp number -->
+      <a class="btn secondary" id="whatsappLink"
+         href="https://wa.me/491XXXXXXXXX"
+         target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> PANOV DIGITAL</div>
+    <div data-i18n="footer">Digital Marketing • Development • Automation • AI</div>
+  </div>
+</footer>
+
+<script>
+const translations = {
+en: {
+navServices:"Services",navPortfolio:"Portfolio",navAbout:"About",navContact:"Contact",
+eyebrow:"DIGITAL SOLUTIONS STUDIO",
+hero1:"We Build.",hero2:"We Grow.",hero3:"We Automate.",
+heroText:"We help businesses grow through digital marketing, modern websites, intelligent automation and AI solutions.",
+heroButton:"Start a project →",heroMore:"Explore services",
+servicesLabel:"WHAT WE DO",servicesTitle:"Digital services for business",
+servicesText:"Practical digital solutions designed to help businesses attract customers, work smarter and grow.",
+s1title:"Digital Marketing",s1text:"Meta Ads, Google Ads, advertising strategy, creative campaigns and performance analysis.",
+s2title:"Web Development",s2text:"Landing pages, business websites, responsive web applications and digital products.",
+s3title:"Automation",s3text:"Telegram bots, business workflows, API integrations and automated customer communication.",
+s4title:"AI Solutions",s4text:"AI-powered assistants, content workflows and intelligent digital tools for businesses.",
+portfolioLabel:"SELECTED CONCEPTS",portfolioTitle:"Our portfolio",
+portfolioText:"Demonstration concepts showing our approach to digital solutions.",
+p1:"A concept website and customer acquisition strategy for an automotive service business.",
+p2:"A beauty salon promotion concept with advertising creatives and a booking journey.",
+p3:"A Telegram bot concept for customer enquiries and automated communication.",
+p4:"An AI-assisted workflow concept for everyday business tasks.",
+demo:"DEMO PROJECT — NOT A CLIENT CASE",
+aboutLabel:"ABOUT PANOV DIGITAL",aboutTitle:"Technology with a purpose.",
+aboutText:"PANOV DIGITAL is an independent digital solutions studio focused on marketing, web development, automation and AI. Our approach is simple: understand the business challenge, build a practical solution and improve it step by step.",
+contactLabel:"LET'S WORK TOGETHER",contactTitle:"Have a project in mind?",
+contactText:"Tell us about your business and what you want to build. Let's discuss your next digital project.",
+footer:"Digital Marketing • Development • Automation • AI"
+},
+ru: {
+navServices:"Услуги",navPortfolio:"Портфолио",navAbout:"О нас",navContact:"Контакты",
+eyebrow:"СТУДИЯ ЦИФРОВЫХ РЕШЕНИЙ",
+hero1:"Создаём.",hero2:"Развиваем.",hero3:"Автоматизируем.",
+heroText:"Помогаем бизнесу расти с помощью интернет-маркетинга, современных сайтов, автоматизации и искусственного интеллекта.",
+heroButton:"Обсудить проект →",heroMore:"Наши услуги",
+servicesLabel:"ЧТО МЫ ДЕЛАЕМ",servicesTitle:"Цифровые решения для бизнеса",
+servicesText:"Практичные цифровые инструменты, которые помогают бизнесу привлекать клиентов и развиваться.",
+s1title:"Интернет-маркетинг",s1text:"Meta Ads, Google Ads, рекламные стратегии, креативы и анализ эффективности.",
+s2title:"Веб-разработка",s2text:"Landing Page, сайты компаний, адаптивные веб-приложения и цифровые продукты.",
+s3title:"Автоматизация",s3text:"Telegram-боты, бизнес-процессы, API-интеграции и автоматизация общения с клиентами.",
+s4title:"AI-решения",s4text:"AI-помощники, автоматизация создания контента и интеллектуальные инструменты для бизнеса.",
+portfolioLabel:"НАШИ КОНЦЕПЦИИ",portfolioTitle:"Портфолио",
+portfolioText:"Демонстрационные проекты, показывающие наш подход к цифровым решениям.",
+p1:"Концепция сайта и привлечения клиентов для автомобильного сервиса.",
+p2:"Концепция продвижения салона красоты с рекламными материалами и записью клиентов.",
+p3:"Концепция Telegram-бота для заявок и автоматизации общения с клиентами.",
+p4:"Концепция рабочего процесса с использованием искусственного интеллекта.",
+demo:"ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ — НЕ КЕЙС КЛИЕНТА",
+aboutLabel:"О PANOV DIGITAL",aboutTitle:"Технологии с конкретной целью.",
+aboutText:"PANOV DIGITAL — независимая студия цифровых решений в области маркетинга, веб-разработки, автоматизации и искусственного интеллекта. Наш подход прост: понять задачу бизнеса, создать практическое решение и постепенно улучшать его.",
+contactLabel:"ДАВАЙТЕ РАБОТАТЬ ВМЕСТЕ",contactTitle:"Есть идея или проект?",
+contactText:"Расскажите о своём бизнесе и о том, что хотите создать. Обсудим ваш следующий цифровой проект.",
+footer:"Маркетинг • Разработка • Автоматизация • AI"
+},
+de: {
+navServices:"Leistungen",navPortfolio:"Portfolio",navAbout:"Über uns",navContact:"Kontakt",
+eyebrow:"STUDIO FÜR DIGITALE LÖSUNGEN",
+hero1:"Wir entwickeln.",hero2:"Wir wachsen.",hero3:"Wir automatisieren.",
+heroText:"Wir unterstützen Unternehmen mit digitalem Marketing, modernen Websites, intelligenter Automatisierung und KI-Lösungen.",
+heroButton:"Projekt starten →",heroMore:"Leistungen entdecken",
+servicesLabel:"UNSERE LEISTUNGEN",servicesTitle:"Digitale Lösungen für Unternehmen",
+servicesText:"Praktische digitale Lösungen, die Unternehmen helfen, Kunden zu gewinnen und zu wachsen.",
+s1title:"Digitales Marketing",s1text:"Meta Ads, Google Ads, Werbestrategien, kreative Kampagnen und Erfolgsmessung.",
+s2title:"Webentwicklung",s2text:"Landingpages, Unternehmenswebsites, responsive Webanwendungen und digitale Produkte.",
+s3title:"Automatisierung",s3text:"Telegram-Bots, Geschäftsprozesse, API-Integrationen und automatisierte Kundenkommunikation.",
+s4title:"KI-Lösungen",s4text:"KI-Assistenten, Content-Workflows und intelligente digitale Werkzeuge für Unternehmen.",
+portfolioLabel:"AUSGEWÄHLTE KONZEPTE",portfolioTitle:"Unser Portfolio",
+portfolioText:"Demonstrationskonzepte, die unseren Ansatz für digitale Lösungen zeigen.",
+p1:"Website-Konzept und Kundengewinnungsstrategie für einen Kfz-Service.",
+p2:"Marketingkonzept für einen Schönheitssalon mit Werbemitteln und Online-Terminbuchung.",
+p3:"Telegram-Bot-Konzept für Kundenanfragen und automatisierte Kommunikation.",
+p4:"Konzept für KI-gestützte Arbeitsabläufe im Geschäftsalltag.",
+demo:"DEMO-PROJEKT — KEIN KUNDENPROJEKT",
+aboutLabel:"ÜBER PANOV DIGITAL",aboutTitle:"Technologie mit einem Ziel.",
+aboutText:"PANOV DIGITAL ist ein unabhängiges Studio für digitale Lösungen in den Bereichen Marketing, Webentwicklung, Automatisierung und KI. Unser Ansatz: die geschäftliche Herausforderung verstehen, eine praktische Lösung entwickeln und sie Schritt für Schritt verbessern.",
+contactLabel:"LASS UNS ZUSAMMENARBEITEN",contactTitle:"Haben Sie ein Projekt?",
+contactText:"Erzählen Sie uns von Ihrem Unternehmen und Ihren Plänen. Lassen Sie uns Ihr nächstes digitales Projekt besprechen.",
+footer:"Marketing • Entwicklung • Automatisierung • KI"
+}
+};
+
+const languageSelect = document.getElementById("language");
+
+function setLanguage(lang) {
+  const dictionary = translations[lang] || translations.en;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (dictionary[key]) element.textContent = dictionary[key];
+  });
+
+  languageSelect.value = lang;
+  localStorage.setItem("panov-language",lang);
+}
+
+languageSelect.addEventListener("change",event => {
+  setLanguage(event.target.value);
+});
+
+const savedLanguage = localStorage.getItem("panov-language") || "en";
+setLanguage(savedLanguage);
+
+document.getElementById("menuBtn").addEventListener("click",() => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click",() => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+        </html>
+        
